@@ -1,0 +1,1090 @@
+================================================================================
+                        PYTHON BASICS CONCEPTS - DETAILED NOTES
+================================================================================
+
+1. VARIABLES AND DATA TYPES
+================================================================================
+
+THEORY:
+Variables are fundamental containers that store data values in computer memory. Python uses 
+dynamic typing, which means the type of a variable is determined at runtime based on the value 
+assigned to it. This is different from statically-typed languages like Java or C where you must 
+declare the type beforehand.
+
+Key Concepts:
+- Memory Allocation: When you create a variable, Python allocates memory to store that value
+- Type System: Python is dynamically typed and strongly typed. You can change a variable's type 
+  by reassigning it, but you cannot mix incompatible types in operations without explicit conversion
+- Reference vs Value: Variables are actually references to objects in memory. Multiple variables 
+  can point to the same object
+- Scope: Variables have scope (local, global, etc.) which determines where they can be accessed
+
+Note: See 1_variables_and_data_types.py for code examples
+
+1.1 Variables:
+- Variables are containers for storing data values
+- Python is dynamically typed (type is determined at runtime)
+- Variable names are case-sensitive and cannot start with a number
+- Convention: use lowercase with underscores (snake_case)
+
+Example:
+    name = "John"           # String variable
+    age = 25                # Integer variable
+    height = 5.9            # Float variable
+    is_student = True       # Boolean variable
+
+1.2 Data Types:
+
+THEORY - Data Type Concepts:
+In Python, everything is an object. Each object has:
+- Identity: A unique identifier (memory address)
+- Type: The data type of the object
+- Value: The actual data stored
+
+Mutability vs Immutability:
+- Immutable types (str, int, float, tuple): Cannot be changed after creation. Operations create 
+  new objects instead of modifying existing ones
+- Mutable types (list, dict, set): Can be modified after creation. Changes happen in-place
+
+Example of mutability difference:
+    # Immutable (string)
+    s = "hello"
+    s2 = s.upper()      # Creates NEW string, original unchanged
+    print(s)            # "hello" (unchanged)
+
+    # Mutable (list)
+    lst = [1, 2, 3]
+    lst.append(4)       # Modifies EXISTING list
+    print(lst)          # [1, 2, 3, 4]
+
+Why Mutability Matters:
+- Immutable objects are thread-safe and can be used as dictionary keys
+- Mutable objects are more memory efficient for large data modifications
+- Immutable objects are hashable (can be stored in sets or as dict keys)
+
+STRING:
+- Sequence of characters enclosed in quotes (single, double, or triple)
+- Immutable (cannot be changed after creation)
+- Ordered collection - each character has an index position starting from 0
+- Unicode: Can contain any Unicode character, not just ASCII
+- Methods: .upper(), .lower(), .strip(), .split(), .replace(), .find()
+
+Theory: Why strings are immutable
+- Strings are immutable for performance and security reasons
+- When you "modify" a string, Python creates a new string object
+- This allows strings to be used as dictionary keys without risk of accidental modification
+- Immutability also makes string operations thread-safe
+
+Example:
+    message = "Hello, Python!"
+    print(message[0])       # 'H' (indexing starts at 0)
+    print(len(message))     # 13 (length)
+
+INTEGER:
+- Whole numbers (positive, negative, or zero)
+- No decimal point
+- Can be of any length (limited only by system memory)
+
+Theory: Integer representation
+- In most languages, integers have fixed sizes (8-bit, 32-bit, 64-bit)
+- Python integers have unlimited precision, ideal for mathematical calculations
+- Integer operations are faster than float operations due to no rounding errors
+- Internally uses an efficient representation for small integers (-5 to 256 are cached)
+
+Example:
+    num1 = 42
+    num2 = -100
+    num3 = 0
+    big_num = 123456789012345678901234567890  # Unlimited precision
+
+FLOAT:
+- Numbers with decimal points
+- Can also be in scientific notation
+- Internally represented using IEEE 754 double precision format
+- May have precision limitations due to binary representation
+
+Theory: Floating-point precision
+- Floats are stored in binary, which cannot represent all decimal numbers exactly
+- This can lead to precision errors: 0.1 + 0.2 != 0.3 exactly in binary representation
+- For precise decimal calculations, use the Decimal module instead
+- Comparisons with floats should use small tolerance ranges rather than equality
+
+Example:
+    price = 19.99
+    scientific = 1.5e-3     # 0.0015
+    print(0.1 + 0.2)        # 0.30000000000000004 (precision issue)
+
+BOOLEAN:
+- Either True or False
+- Used in logical operations and conditional statements
+- In Python, True and False are instances of the bool class
+- Any object can be evaluated in a boolean context (truthy/falsy values)
+
+Theory: Truthy and Falsy values
+- Falsy values: 0, 0.0, "", [], {}, None, False
+- Truthy values: Any non-zero number, non-empty string, non-empty list, etc.
+- This allows for concise conditional checks like: if name: instead of if name != ""
+- Important for understanding short-circuit evaluation in and/or operators
+
+Example:
+    is_active = True
+    is_deleted = False
+    if is_active:           # This works because True is truthy
+        print("Active")
+    
+    if "":                  # False (empty string is falsy)
+        print("This won't print")
+    if "hello":             # True (non-empty string is truthy)
+        print("This will print")
+
+LIST:
+- Ordered, mutable collection of items
+- Can contain different data types
+- Indexed starting from 0
+- Implemented as dynamic arrays (resizable)
+
+Theory: List implementation and performance
+- Lists are implemented as dynamic arrays with over-allocation strategy
+- When you append items, Python allocates extra space for future additions (amortized O(1))
+- Accessing an item by index is O(1) - constant time
+- Inserting/deleting in middle is O(n) - linear time, because elements must shift
+- Lists maintain insertion order (important in Python 3.7+)
+- Memory is allocated contiguously for cache efficiency
+
+Example:
+    fruits = ["apple", "banana", "orange"]
+    mixed = [1, "hello", 3.14, True]
+    fruits[0]              # "apple"
+    fruits[-1]             # "orange" (negative indexing from end)
+
+TUPLE:
+- Ordered, immutable collection of items
+- Faster than lists
+- Cannot be modified after creation
+- Used for fixed collections and as dictionary keys
+
+Theory: When to use tuples
+- Use tuples for collections that should not change after creation
+- Tuples are hashable (immutable) and can be dictionary keys
+- Slightly more memory efficient than lists
+- Function returns often use tuples to return multiple values
+- Tuple unpacking is a powerful feature for elegant code
+
+Example:
+    coordinates = (10, 20)
+    single_item = (5,)     # Note: comma needed for single item
+    x, y = coordinates     # Tuple unpacking
+    print(x)               # 10
+    print(y)               # 20
+    
+    # Using tuple as dictionary key
+    location_map = {(0, 0): "origin", (1, 1): "diagonal"}
+
+DICTIONARY:
+- Unordered collection of key-value pairs (ordered by insertion in Python 3.7+)
+- Mutable and flexible
+- Keys must be unique and immutable (strings, numbers, tuples)
+- Implemented as hash tables for O(1) average lookup time
+
+Theory: Hash tables and dictionaries
+- Dictionaries use hash tables internally - extremely efficient for lookups
+- Each key is hashed to determine its storage location
+- Hash collisions are handled with chaining or open addressing
+- Average access time is O(1), worst case O(n) with many collisions
+- Keys must be hashable (immutable) to ensure consistent hash values
+- Dictionary maintains insertion order (Python 3.7+)
+
+Example:
+    person = {"name": "John", "age": 25, "city": "New York"}
+    person["name"]         # "John"
+    person["age"] = 26     # Modifying value
+    
+    # Keys must be immutable
+    good_dict = {(1, 2): "valid", "key": "value"}  # Tuples as keys work
+    # bad_dict = {[1, 2]: "invalid"}  # Lists as keys will error
+
+SET:
+- Unordered collection of unique items
+- Mutable
+- No duplicates allowed
+- Implemented as hash tables (like dictionaries but keys only)
+
+Theory: Sets and mathematical operations
+- Sets are based on mathematical sets with union, intersection, difference operations
+- Extremely efficient for membership testing (O(1) average)
+- Automatically removes duplicates
+- Cannot contain mutable objects (lists, dicts), only hashable items
+- Useful for removing duplicates from sequences or set operations
+
+Example:
+    colors = {"red", "blue", "green"}
+    colors.add("yellow")
+    colors.remove("red")
+    
+    # Set operations
+    set_a = {1, 2, 3}
+    set_b = {2, 3, 4}
+    print(set_a | set_b)   # {1, 2, 3, 4} (union)
+    print(set_a & set_b)   # {2, 3} (intersection)
+    print(set_a - set_b)   # {1} (difference)
+
+
+2. OPERATORS
+================================================================================
+
+THEORY: Operator Concepts
+- Operators are special symbols that perform operations on operands
+- Operator precedence: Determines which operations are evaluated first
+- Operator associativity: Determines evaluation order for operators of same precedence
+- Short-circuit evaluation: Some operators don't evaluate right side if not needed
+  Example: False and expensive_function() - the function is never called
+  Example: True or expensive_function() - the function is never called
+
+Precedence (highest to lowest):
+1. ** (Exponentiation)
+2. *, /, //, % (Multiplication, Division, Floor Division, Modulus)
+3. +, - (Addition, Subtraction)
+4. Comparisons (<, >, <=, >=, ==, !=)
+5. not (Logical NOT)
+6. and (Logical AND)
+7. or (Logical OR)
+
+2.1 Arithmetic Operators:
+- + (Addition)      : 5 + 3 = 8
+- - (Subtraction)   : 5 - 3 = 2
+- * (Multiplication): 5 * 3 = 15
+- / (Division)      : 5 / 2 = 2.5 (returns float)
+- // (Floor Division): 5 // 2 = 2 (returns integer)
+- % (Modulus)       : 5 % 2 = 1 (remainder)
+- ** (Exponent)     : 5 ** 2 = 25 (power)
+
+Theory: Division operators
+- / always returns a float (true division)
+- // returns the floor of the division (always rounds down)
+- % returns the remainder; useful for checking divisibility (n % 2 == 0 for even numbers)
+- For negative numbers: -7 // 2 = -4 (not -3), because floor division rounds DOWN
+
+2.2 Comparison Operators:
+- == (Equal to)           : 5 == 5 returns True
+- != (Not equal to)       : 5 != 3 returns True
+- > (Greater than)        : 5 > 3 returns True
+- < (Less than)           : 5 < 10 returns True
+- >= (Greater or equal)   : 5 >= 5 returns True
+- <= (Less or equal)      : 3 <= 5 returns True
+
+Theory: Comparison operators
+- Comparisons return boolean values (True or False)
+- Can compare different types (string to number requires explicit conversion)
+- == checks value equality; is checks object identity (same memory location)
+- String comparisons use lexicographic ordering (alphabetical)
+- Comparisons can be chained: 1 < x < 10 is equivalent to (1 < x) and (x < 10)
+
+Example of is vs ==:
+    a = [1, 2, 3]
+    b = [1, 2, 3]
+    print(a == b)          # True (same values)
+    print(a is b)          # False (different objects)
+    
+    c = a
+    print(a is c)          # True (same object)
+
+2.3 Logical Operators:
+- and   : Both conditions must be True
+- or    : At least one condition must be True
+- not   : Inverts the result
+
+Theory: Logical operators and short-circuit evaluation
+- and returns the first falsy value or the last value if all are truthy
+- or returns the first truthy value or the last value if all are falsy
+- Short-circuit: and stops evaluating when it hits a falsy value (doesn't evaluate right side)
+- Short-circuit: or stops evaluating when it hits a truthy value (doesn't evaluate right side)
+- This is efficient and allows defensive coding patterns
+
+Example:
+    age = 25
+    (age > 18) and (age < 65)   # True
+    (age < 18) or (age > 65)    # False
+    not (age == 25)             # False
+    
+    # Short-circuit examples
+    x = 0
+    print(x and 1/x)            # 0 (right side never evaluated - no division by zero!)
+    print(x or "default")       # "default" (uses default value)
+
+2.4 Assignment Operators:
+- = (Simple assignment)  : x = 5
+- += (Add and assign)    : x += 3 (x = x + 3)
+- -= (Subtract and assign): x -= 2 (x = x - 2)
+- *= (Multiply and assign): x *= 2 (x = x * 2)
+- /= (Divide and assign) : x /= 2 (x = x / 2)
+
+Theory: Assignment operators
+- Assignment operators are syntactic sugar for compound operations
+- They modify variables in-place and are more efficient than separate operations
+- For immutable objects (int, str), they create new objects and reassign
+- For mutable objects (list, dict), they modify the existing object
+- Useful for concise code and often compiled to more efficient bytecode
+
+
+3. CONTROL FLOW
+================================================================================
+
+THEORY: Control Flow Concepts
+- Control flow determines the order in which statements are executed
+- Three main structures: sequential (default), conditional (if/elif/else), and loops
+- Indentation is crucial in Python (unlike C/Java which use braces)
+- Python evaluates conditions using truthiness (not just True/False)
+
+3.1 Conditional Statements (if/elif/else):
+
+Theory: Conditional execution
+- Conditions are evaluated left to right
+- Multiple elif branches are checked only if previous conditions were false
+- Nested conditionals can make code complex; consider using guard clauses
+- All objects have truthiness; empty containers are falsy, non-empty are truthy
+
+Syntax:
+    if condition1:
+        # Code block if condition1 is True
+    elif condition2:
+        # Code block if condition2 is True
+    else:
+        # Code block if both conditions are False
+
+Example:
+    age = 20
+    if age < 13:
+        print("Child")
+    elif age < 18:
+        print("Teenager")
+    else:
+        print("Adult")
+
+3.2 Loop - for:
+- Used to iterate over sequences (lists, tuples, strings, etc.)
+- Repeats code block for each item
+
+Theory: For loops and iteration
+- for loops iterate over iterable objects (anything with __iter__ method)
+- Each iteration assigns the current item to the loop variable
+- Python's for loop is actually a for-each loop (not index-based like C)
+- range() is commonly used to generate numeric sequences
+- enumerate() gives both index and value
+- Can iterate over multiple sequences with zip()
+
+Example:
+    fruits = ["apple", "banana", "orange"]
+    for fruit in fruits:
+        print(fruit)
+
+    # Using range()
+    for i in range(5):      # 0, 1, 2, 3, 4
+        print(i)
+
+    # Loop with break and continue
+    for i in range(10):
+        if i == 3:
+            continue        # Skip this iteration
+        if i == 7:
+            break           # Exit the loop
+    
+    # Using enumerate
+    for index, fruit in enumerate(fruits):
+        print(f"{index}: {fruit}")
+
+3.3 Loop - while:
+- Repeats code block while condition is True
+- Risk of infinite loop if condition never becomes False
+
+Theory: While loops and loop control
+- while loops are used when the number of iterations is unknown
+- More error-prone than for loops (risk of infinite loops)
+- Always ensure the loop termination condition will eventually become false
+- Use break to exit early, continue to skip to next iteration
+- Infinite loops: while True: with break statements for complex termination logic
+
+Example:
+    count = 0
+    while count < 5:
+        print(count)
+        count += 1          # Increment counter
+
+3.4 Loop Control:
+- break   : Exit the loop immediately
+- continue: Skip current iteration, go to next
+- pass    : Placeholder (does nothing)
+
+Theory: Loop control flow
+- break: Immediately exits the loop, skipping any remaining code in the loop
+- continue: Skips the rest of current iteration and jumps to the next iteration
+- else clause on loops: Executes when loop completes normally (not via break)
+- These statements allow fine-grained control over loop execution
+
+
+4. FUNCTIONS
+================================================================================
+
+THEORY: Function Concepts
+- Functions are reusable blocks of code that perform a specific task
+- Reduce code duplication (DRY principle)
+- Improve code organization and readability
+- Enable modular testing and debugging
+- Functions are first-class objects in Python (can be passed as arguments)
+
+Function Call Stack:
+- When a function is called, a new stack frame is created
+- Local variables exist only within that frame
+- When function returns, the frame is destroyed and local variables are freed
+- Recursive functions create nested stack frames (limited depth to prevent stack overflow)
+
+4.1 Function Definition and Call:
+- Functions allow code reusability
+- Defined with def keyword
+- Can accept parameters and return values
+
+Theory: Function parameters and returns
+- Parameters are placeholders for data
+- Return statement exits function and sends value back to caller
+- Functions without explicit return statement return None
+- Can return multiple values using tuples
+- Improves code maintainability and testability
+
+Syntax:
+    def function_name(parameters):
+        """Docstring describing the function"""
+        # Function body
+        return result
+
+Example:
+    def greet(name):
+        """Greeting function"""
+        message = f"Hello, {name}!"
+        return message
+
+    print(greet("John"))    # Output: Hello, John!
+
+4.2 Parameters and Arguments:
+- Parameters: Variables in function definition
+- Arguments: Values passed when calling function
+
+Example:
+    def add(a, b):          # a, b are parameters
+        return a + b
+
+    result = add(5, 3)      # 5, 3 are arguments
+
+Theory: Parameter passing
+- Python uses "pass by object reference"
+- For immutable objects (int, str): changes inside function don't affect original
+- For mutable objects (list, dict): changes inside function affect original
+- Positional arguments must come before keyword arguments
+- Once a keyword argument is used, all following must be keywords
+
+4.3 Default Parameters:
+- Parameters can have default values
+- Used if no argument is provided
+
+Example:
+    def greet(name="User"):
+        return f"Hello, {name}!"
+
+    print(greet())          # Hello, User!
+    print(greet("John"))    # Hello, John!
+
+Theory: Default parameters
+- Default values must be immutable (int, str, tuple, None)
+- Mutable defaults (list, dict) are dangerous - they persist across function calls
+- Parameters with defaults must come after parameters without defaults
+- Useful for making functions flexible while providing reasonable defaults
+
+4.4 Variable-Length Arguments:
+- *args: Accept any number of positional arguments (tuple)
+- **kwargs: Accept any number of keyword arguments (dictionary)
+
+Theory: Variable-length arguments
+- *args allows functions to accept varying number of positional arguments
+- Useful for functions like print() that accept multiple values
+- **kwargs allows accepting any keyword arguments
+- Enables flexible APIs and function signatures
+- Args are collected into a tuple, kwargs into a dictionary
+- Naming convention (args, kwargs) but the symbols (*, **) are important
+
+Example:
+    def sum_numbers(*args):
+        total = 0
+        for num in args:
+            total += num
+        return total
+
+    print(sum_numbers(1, 2, 3, 4))  # 10
+
+    def print_info(**kwargs):
+        for key, value in kwargs.items():
+            print(f"{key}: {value}")
+
+    print_info(name="John", age=25)
+
+
+5. DATA STRUCTURES - LISTS
+================================================================================
+
+THEORY: List Concepts
+- Lists are the most commonly used data structure in Python
+- Dynamic arrays: automatically resize as items are added/removed
+- Access by index: O(1) constant time
+- Iteration: O(n) linear time
+- Insertion/Deletion in middle: O(n) because items must shift
+- Lists support negative indexing for convenience
+
+5.1 List Creation and Access:
+    my_list = [1, 2, 3, 4, 5]
+    print(my_list[0])       # 1 (first element)
+    print(my_list[-1])      # 5 (last element)
+    print(my_list[1:3])     # [2, 3] (slicing - creates new list)
+
+Theory: List slicing
+- Slicing creates a NEW list (doesn't modify original)
+- Syntax: list[start:end:step]
+- start is inclusive, end is exclusive
+- Negative indices count from the end: -1 is last element
+- Omitted indices use defaults: [::] creates a copy, [::2] gets every 2nd element
+
+5.2 List Methods:
+- append(item)    : Add item to end
+- insert(index, item): Insert item at index
+- remove(item)    : Remove first occurrence of item
+- pop(index)      : Remove and return item at index
+- clear()         : Remove all items
+- sort()          : Sort list in place
+- reverse()       : Reverse list in place
+- count(item)     : Count occurrences of item
+- index(item)     : Return index of first occurrence
+
+Theory: List methods and complexity
+- append() is O(1) amortized due to over-allocation
+- insert() in middle is O(n) because items must shift
+- remove() is O(n) because it must search and shift
+- sort() is O(n log n) using Timsort algorithm
+- These methods modify the list in-place (except for creating new sorted copy)
+
+Example:
+    fruits = ["apple", "banana"]
+    fruits.append("orange")     # ["apple", "banana", "orange"]
+    fruits.insert(1, "mango")   # ["apple", "mango", "banana", "orange"]
+    fruits.remove("banana")     # ["apple", "mango", "orange"]
+
+5.3 List Comprehension:
+- Concise way to create lists
+- Often faster than for loops due to optimizations
+
+Theory: List comprehension
+- List comprehensions are syntactic sugar for creating lists from existing iterables
+- More Pythonic and often more readable than equivalent for loops
+- Can include conditionals to filter items
+- Can be nested for creating multi-dimensional lists
+- Execution speed is faster than equivalent for loop due to optimizations
+
+Example:
+    squares = [x**2 for x in range(5)]      # [0, 1, 4, 9, 16]
+    evens = [x for x in range(10) if x % 2 == 0]   # [0, 2, 4, 6, 8]
+    
+    # Nested list comprehension
+    matrix = [[i*j for j in range(3)] for i in range(3)]
+    # [[0, 0, 0], [0, 1, 2], [0, 2, 4]]
+
+
+6. DATA STRUCTURES - DICTIONARIES
+================================================================================
+
+THEORY: Dictionary Concepts
+- Dictionaries are hash table implementations
+- Average O(1) lookup, insertion, deletion time
+- Key-value pairs provide meaningful data organization
+- Keys must be hashable (immutable): strings, numbers, tuples
+- Python 3.7+ maintains insertion order
+
+6.1 Dictionary Creation and Access:
+    person = {"name": "John", "age": 25, "city": "New York"}
+    print(person["name"])               # "John"
+    print(person.get("age"))            # 25
+    print(person.get("email", "N/A"))   # "N/A" (default value)
+
+Theory: Dictionary access patterns
+- Direct access with [] raises KeyError if key doesn't exist
+- .get() method returns None or default value if key doesn't exist (safer)
+- Used for data with meaningful keys rather than numeric indices
+- Useful for fast lookups and data organization
+
+6.2 Dictionary Methods:
+- keys()    : Get all keys
+- values()  : Get all values
+- items()   : Get key-value pairs
+- get(key, default): Get value with default
+- pop(key)  : Remove and return value
+- update(dict): Merge dictionaries
+
+Theory: Dictionary iteration
+- Iterating over dictionary iterates keys (not values)
+- .items() returns (key, value) tuples for convenient unpacking
+- .keys() and .values() return view objects that reflect changes
+- Dictionaries are mutable; modifications affect all references to same dict
+- Common pattern: for key, value in dict.items()
+
+Example:
+    person = {"name": "John", "age": 25}
+    for key, value in person.items():
+        print(f"{key}: {value}")
+    
+    # Dictionary merging (Python 3.9+)
+    dict1 = {"a": 1}
+    dict2 = {"b": 2}
+    merged = {**dict1, **dict2}  # {"a": 1, "b": 2}
+
+6.3 Dictionary Modification:
+    person["age"] = 26              # Modify value
+    person["email"] = "john@email"  # Add new key-value
+    del person["city"]              # Delete key-value pair
+
+Theory: Dictionary mutations
+- Dictionaries are mutable; changes persist
+- Adding new keys is O(1) amortized
+- Deleting keys is O(1) amortized
+- Updating values is O(1)
+- Safe pattern: use .pop(key, default) to remove with fallback
+
+
+7. STRINGS AND STRING OPERATIONS
+================================================================================
+
+THEORY: String Concepts
+- Strings are immutable sequences of Unicode characters
+- Every string operation creates a new string object
+- Stored as a sequence of characters with index positions
+- UTF-8 encoding supports all Unicode characters
+- String interning: Python caches common strings for memory efficiency
+
+7.1 String Indexing and Slicing:
+    text = "Hello, Python!"
+    print(text[0])          # 'H'
+    print(text[-1])         # '!'
+    print(text[0:5])        # "Hello"
+    print(text[::2])        # "Hlo yhn" (every 2nd character)
+
+Theory: String indexing and slicing
+- Indexing: Accessing single character by position (0-based)
+- Negative indices: -1 is last character, -2 is second-to-last, etc.
+- Slicing: Creating substring; start:end:step format
+- Slicing never raises IndexError; invalid ranges return empty string
+- Slicing creates new string object (immutability)
+
+7.2 String Methods:
+- upper()       : Convert to uppercase
+- lower()       : Convert to lowercase
+- strip()       : Remove leading/trailing whitespace
+- split()       : Split string into list
+- join()        : Join list into string
+- replace()     : Replace substring
+- find()        : Find substring position
+- startswith()  : Check if starts with substring
+- endswith()    : Check if ends with substring
+
+Theory: String methods and efficiency
+- All string methods return new strings (immutability)
+- strip() is commonly used for cleaning input data
+- split()/join() are opposites; useful for text parsing
+- find() returns -1 if substring not found (vs index() which raises ValueError)
+- String methods return immutable results; chain operations for elegance
+
+Example:
+    text = "  Hello, Python!  "
+    print(text.strip())         # "Hello, Python!"
+    print(text.upper())         # "  HELLO, PYTHON!  "
+    print(text.replace("Python", "World"))  # "  Hello, World!  "
+    
+    # Using split() and join()
+    words = "hello world python".split()     # ["hello", "world", "python"]
+    result = "-".join(words)                 # "hello-world-python"
+
+7.3 String Formatting:
+    name = "John"
+    age = 25
+
+    # f-string (recommended - Python 3.6+)
+    print(f"Name: {name}, Age: {age}")
+
+    # format() method
+    print("Name: {}, Age: {}".format(name, age))
+
+    # % operator (old style - avoid)
+    print("Name: %s, Age: %d" % (name, age))
+
+Theory: String formatting
+- f-strings are most modern and efficient (fastest execution)
+- f-strings allow expressions inside braces: f"Result: {2 + 2}"
+- .format() method is more compatible with older Python versions
+- % formatting is older style, less readable (legacy code)
+- String formatting creates new strings with interpolated values
+- f-strings evaluate expressions at runtime inside braces
+
+
+8. INPUT AND OUTPUT
+================================================================================
+
+THEORY: I/O Concepts
+- Input: Reading data from user or other sources
+- Output: Writing data to console or files
+- Standard streams: stdin (input), stdout (normal output), stderr (error output)
+- Buffering: I/O operations are buffered for efficiency
+
+8.1 Output (print):
+    print("Hello, World!")
+    print(variable)
+    print(var1, var2, var3)     # Multiple items
+
+Theory: print function
+- print() outputs to stdout
+- Multiple arguments separated by commas are space-separated by default
+- sep parameter changes separator (default is space)
+- end parameter changes line ending (default is newline)
+- Useful patterns: print(*list) unpacks list items
+
+Example:
+    print("a", "b", "c")        # "a b c"
+    print("a", "b", "c", sep="-")  # "a-b-c"
+    print("No newline", end="")    # Omits newline
+
+8.2 Input (input):
+    name = input("Enter your name: ")
+    age = int(input("Enter your age: "))   # Convert to integer
+
+Theory: input function and type conversion
+- input() always returns a string, never the type you want
+- Must explicitly convert to other types using int(), float(), etc.
+- Common pattern: input().strip() to remove whitespace
+- Blocking operation: waits for user input before proceeding
+- Useful for interactive scripts and command-line applications
+
+Example:
+    name = input("What's your name? ")
+    print(f"Hello, {name}!")
+
+
+9. FILE HANDLING
+================================================================================
+
+THEORY: File Concepts
+- Files are persistent storage on disk
+- File operations: open, read, write, close
+- Buffering: Data is cached in memory before writing to disk
+- File modes determine what operations are allowed
+- Context managers (with statement) ensure proper file closure
+
+9.1 Reading Files:
+    # Open and read
+    file = open("filename.txt", "r")
+    content = file.read()       # Read entire file
+    file.close()
+
+    # Better way (with context manager)
+    with open("filename.txt", "r") as file:
+        content = file.read()
+        lines = file.readlines()    # List of lines
+
+Theory: File reading methods
+- .read() reads entire file as single string
+- .readline() reads one line at a time
+- .readlines() reads all lines as list of strings
+- Context manager (with) automatically closes file, even if errors occur
+- Using 'with' statement is best practice (prevents resource leaks)
+
+9.2 Writing Files:
+    # Write mode (overwrites existing content)
+    with open("filename.txt", "w") as file:
+        file.write("Hello, World!")
+
+    # Append mode (adds to existing content)
+    with open("filename.txt", "a") as file:
+        file.write("\nNew line")
+
+Theory: File writing
+- "w" mode creates new file or overwrites existing (data loss!)
+- "a" mode appends to end without affecting existing content
+- .write() writes strings only (must convert other types)
+- Buffering: writes may not immediately appear on disk
+- .flush() forces write to disk; automatic on close()
+
+9.3 File Modes:
+- "r"   : Read (default) - file must exist
+- "w"   : Write (creates new or overwrites)
+- "a"   : Append (adds to end)
+- "r+"  : Read and write
+
+Theory: File modes and safety
+- Always choose most restrictive mode needed
+- "w" is dangerous - easy to accidentally overwrite files
+- "r" is safe - can only read, cannot accidentally modify
+- Text vs binary: default is text mode ("\n" conversion), "rb", "wb" for binary
+- Can combine modes: "w+" for write and read
+
+
+10. ERROR HANDLING (EXCEPTIONS)
+================================================================================
+
+THEORY: Exception Concepts
+- Exceptions are errors that disrupt normal program flow
+- Exception handling allows graceful error recovery
+- Without handling, unhandled exceptions crash the program
+- Python uses "look before you leap" philosophy (LBYL) or "easier to ask forgiveness" (EAFP)
+- Exception hierarchy: Exception classes inherit from BaseException
+
+10.1 Try-Except Block:
+    try:
+        # Code that might raise exception
+        result = 10 / 0
+    except ZeroDivisionError:
+        print("Cannot divide by zero!")
+
+Theory: Exception handling flow
+- try block contains code that might raise exceptions
+- If exception raised, matching except block executes
+- After except block, program continues (doesn't crash)
+- Multiple except blocks handle different exception types
+- Specific exceptions should come before general ones
+
+10.2 Multiple Exceptions:
+    try:
+        num = int(input("Enter a number: "))
+        result = 10 / num
+    except ValueError:
+        print("Invalid input!")
+    except ZeroDivisionError:
+        print("Cannot divide by zero!")
+
+Theory: Exception order and granularity
+- Order matters: specific exceptions before general ones
+- General Exception catches most errors (avoid using alone)
+- Best practice: catch only expected exceptions
+- Catching too broadly can hide bugs
+- Each exception type has useful attributes (.args, .__traceback__)
+
+10.3 Try-Except-Else-Finally:
+    try:
+        file = open("file.txt", "r")
+        content = file.read()
+    except FileNotFoundError:
+        print("File not found!")
+    else:
+        print("File read successfully")
+    finally:
+        file.close()        # Always executes
+
+Theory: Exception handling flow with else and finally
+- else block executes if NO exception was raised in try
+- finally block ALWAYS executes, regardless of exceptions
+- finally is used for cleanup (file closing, resource release)
+- Common pattern: try/finally for resource management (or use 'with')
+- else allows separating normal logic from error handling
+
+10.4 Raising Exceptions:
+    if age < 0:
+        raise ValueError("Age cannot be negative!")
+
+Theory: Raising exceptions
+- raise statement throws an exception
+- Used to signal invalid conditions
+- Can provide custom error messages for debugging
+- Allows creating custom exception classes for domain-specific errors
+- Chaining exceptions: raise NewException(...) from old_exception
+
+
+11. MODULES AND LIBRARIES
+================================================================================
+
+THEORY: Module and Import Concepts
+- Modules are Python files containing code
+- Libraries are collections of related modules
+- Imports bring code from modules into current namespace
+- Standard library: built-in modules (math, os, sys, etc.)
+- Third-party libraries: installed via pip
+
+Namespaces:
+- Each module has its own namespace
+- Prevents name conflicts between modules
+- Import styles affect namespace pollution
+- Circular imports can cause issues
+
+11.1 Importing Modules:
+    import math                         # Import entire module
+    from math import sqrt              # Import specific function
+    from math import sqrt as square_root  # Import with alias
+    import numpy as np                  # Import with alias
+
+Theory: Import patterns
+- import module: Access via module.function
+- from module import function: Direct access to function
+- from module import *: Imports all public names (can pollute namespace)
+- Aliases: Used to shorten names or avoid conflicts
+- Performance: Imports happen once; subsequent imports are cached
+
+11.2 Common Built-in Modules:
+- math      : Mathematical functions
+- random    : Random number generation
+- datetime  : Date and time operations
+- os        : Operating system interaction
+- sys       : System-specific parameters
+- json      : JSON encoding/decoding
+- re        : Regular expressions
+
+Theory: Standard library modules
+- math module: Trigonometric, logarithmic, and other mathematical functions
+- random module: Pseudo-random number generation (deterministic with seed)
+- datetime module: Date, time, and timezone handling
+- os module: Cross-platform OS operations (files, environment)
+- sys module: System interpreter info (argv, path, exit, etc.)
+- json module: Human-readable data interchange format
+- re module: Pattern matching and text processing
+
+Example:
+    import math
+    print(math.sqrt(16))    # 4.0
+    print(math.pi)          # 3.14159...
+
+    import random
+    print(random.randint(1, 10))   # Random number 1-10
+    random.seed(42)         # Reproducible randomness
+
+
+12. COMMON BUILT-IN FUNCTIONS
+================================================================================
+
+THEORY: Built-in Functions
+- Built-in functions are always available (no import needed)
+- Implemented in C for performance
+- These are fundamental to Python programming
+
+Type and Value Functions:
+- len(object)           : Length of object (sequences, collections)
+- type(object)          : Type of object
+- int(), float(), str() : Type conversion (constructors)
+- abs(number)           : Absolute value
+- min(items)            : Minimum value
+- max(items)            : Maximum value
+- sum(items)            : Sum of items
+- round(number, digits) : Round number
+
+Iteration Functions:
+- sorted(items)         : Return sorted list (doesn't modify original)
+- reversed(items)       : Return reversed iterator
+- enumerate(items)      : Get index and value pairs
+- zip(*items)           : Combine multiple iterables
+- map(function, items)  : Apply function to each item
+- filter(function, items): Keep items where function returns True
+
+Logic Functions:
+- any(items)            : True if any item is truthy
+- all(items)            : True if all items are truthy
+
+Example:
+    numbers = [3, 1, 4, 1, 5]
+    print(len(numbers))         # 5
+    print(min(numbers))         # 1
+    print(max(numbers))         # 5
+    print(sum(numbers))         # 14
+    print(sorted(numbers))      # [1, 1, 3, 4, 5]
+
+    for index, value in enumerate(numbers):
+        print(f"Index {index}: Value {value}")
+
+
+13. BEST PRACTICES
+================================================================================
+
+THEORY: Python Best Practices
+Writing good code isn't just about functionality - it's about readability, 
+maintainability, and efficiency. These practices are conventions followed 
+by the Python community (PEP 8 - Python Enhancement Proposal 8).
+
+Core Principles:
+1. Readability Counts: Code is read more often than written
+2. Explicit is Better Than Implicit: Clear intent is preferred
+3. Simple is Better Than Complex: Avoid over-engineering
+4. Practicality Beats Purity: Real-world constraints matter
+
+Best Practices:
+
+1. Use meaningful variable names:
+   - Good: user_age, total_price, is_active
+   - Bad: a, x, temp
+   - Clear names are self-documenting code
+
+2. Keep functions small and focused:
+   - Functions should do one thing
+   - Easier to test, debug, and reuse
+   - Improves code organization
+
+3. Write comments for complex logic:
+   - Why, not what (code shows what)
+   - Comments explain reasoning and edge cases
+   - Keep comments up-to-date with code
+
+4. Use docstrings for functions:
+   - Describe purpose, parameters, return value
+   - Accessible via help() function
+   - Standard format: """Description"""
+
+5. Follow PEP 8 style guide:
+   - Use snake_case for variables and functions
+   - Use UPPER_CASE for constants
+   - 4 spaces for indentation (never tabs)
+   - Max line length: 79 characters (style) or 99 (practical)
+   - 2 blank lines between top-level definitions
+
+6. Use list comprehensions:
+   - More Pythonic than loops with append()
+   - Better performance
+   - More concise and readable
+
+7. Handle exceptions properly:
+   - Catch specific exceptions (not bare except)
+   - Provide meaningful error messages
+   - Log errors for debugging
+
+8. Use context managers for resources:
+   - 'with' statement for files, locks, etc.
+   - Ensures proper cleanup even if errors occur
+   - Prevents resource leaks
+
+9. Test your code regularly:
+   - Unit tests for individual functions
+   - Integration tests for components
+   - Catch bugs early, before production
+
+10. Use version control (Git):
+    - Track changes and history
+    - Collaborate with others
+    - Rollback if mistakes occur
+
+Example of good code:
+    def calculate_average(numbers):
+        """
+        Calculate the average of a list of numbers.
+        
+        Args:
+            numbers: List of numeric values
+            
+        Returns:
+            Float: The average of the numbers
+            
+        Raises:
+            ValueError: If list is empty
+        """
+        if not numbers:
+            raise ValueError("Cannot calculate average of empty list")
+        
+        total = sum(numbers)
+        count = len(numbers)
+        return total / count
+
+================================================================================
+                                    END OF NOTES
+================================================================================

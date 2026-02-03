@@ -1,0 +1,446 @@
+================================================================================
+                    COMMON PYTHON ERRORS AND EXCEPTIONS
+================================================================================
+
+1. SYNTAX ERRORS
+================================================================================
+
+1.1 SyntaxError - Missing Colon
+Problem: Missing colon (:) at the end of if, for, while, def, class statements
+Example:
+    if x > 5
+        print("x is greater than 5")
+Fix: Add colon
+    if x > 5:
+        print("x is greater than 5")
+
+1.2 SyntaxError - Incorrect Indentation
+Problem: Inconsistent or missing indentation in code blocks
+Example:
+    for i in range(5):
+    print(i)
+Fix: Proper indentation
+    for i in range(5):
+        print(i)
+
+1.3 SyntaxError - Mismatched Parentheses/Brackets
+Problem: Unmatched or mismatched parentheses, brackets, or braces
+Example:
+    my_list = [1, 2, 3
+    print(my_list)
+Fix: Close properly
+    my_list = [1, 2, 3]
+    print(my_list)
+
+1.4 SyntaxError - Invalid Variable Names
+Problem: Using invalid characters or Python keywords as variable names
+Example:
+    123abc = 10  # Cannot start with number
+    class = 5    # 'class' is a keyword
+Fix: Use valid names
+    abc123 = 10
+    my_class = 5
+
+1.5 SyntaxError - Missing Quotes
+Problem: Forgetting opening or closing quotes for strings
+Example:
+    message = "Hello World
+    print(message)
+Fix: Close quotes properly
+    message = "Hello World"
+    print(message)
+
+
+2. NAME ERRORS
+================================================================================
+
+2.1 NameError - Undefined Variable
+Problem: Trying to use a variable that hasn't been defined
+Example:
+    print(x)  # x is not defined
+Fix: Define the variable first
+    x = 10
+    print(x)
+
+2.2 NameError - Typo in Variable Name
+Problem: Misspelling a variable name
+Example:
+    my_variable = 5
+    print(my_variabel)  # Typo
+Fix: Use correct spelling
+    my_variable = 5
+    print(my_variable)
+
+2.3 NameError - Using Variable Before Definition
+Problem: Using a variable before it's assigned a value
+Example:
+    print(name)
+    name = "John"
+Fix: Define before using
+    name = "John"
+    print(name)
+
+
+3. TYPE ERRORS
+================================================================================
+
+3.1 TypeError - Incompatible Operation
+Problem: Performing operations on incompatible data types
+Example:
+    result = "5" + 10  # Cannot add string and integer
+    print(result)
+Fix: Convert to same type
+    result = int("5") + 10
+    print(result)
+
+3.2 TypeError - Wrong Number of Arguments
+Problem: Calling function with incorrect number of arguments
+Example:
+    def greet(name):
+        print(f"Hello {name}")
+    greet()  # Missing required argument
+Fix: Provide correct arguments
+    greet("John")
+
+3.3 TypeError - Unsupported Operand Type
+Problem: Using operator with unsupported data type
+Example:
+    result = [1, 2, 3] - [2]  # Lists don't support subtraction
+Fix: Use appropriate method
+    result = [x for x in [1, 2, 3] if x != 2]
+    print(result)
+
+3.4 TypeError - Not Callable
+Problem: Trying to call something that is not a function
+Example:
+    x = 5
+    x()  # Integer is not callable
+Fix: Only call functions
+    def my_func():
+        return 5
+    result = my_func()
+
+
+4. VALUE ERRORS
+================================================================================
+
+4.1 ValueError - Invalid Value for Type
+Problem: Argument has correct type but inappropriate value
+Example:
+    x = int("abc")  # Cannot convert 'abc' to integer
+Fix: Use valid value
+    x = int("123")
+
+4.2 ValueError - Unpacking Wrong Number of Values
+Problem: Unpacking incorrect number of values
+Example:
+    a, b = [1, 2, 3]  # Too many values
+Fix: Match the count
+    a, b, c = [1, 2, 3]
+
+4.3 ValueError - Remove from Empty List
+Problem: Trying to remove item not in list
+Example:
+    my_list = [1, 2, 3]
+    my_list.remove(5)  # 5 is not in list
+Fix: Check if item exists
+    my_list = [1, 2, 3]
+    if 5 in my_list:
+        my_list.remove(5)
+
+
+5. INDEX ERRORS
+================================================================================
+
+5.1 IndexError - List Index Out of Range
+Problem: Accessing index that doesn't exist in the list
+Example:
+    my_list = [1, 2, 3]
+    print(my_list[5])  # Index 5 doesn't exist
+Fix: Use valid index
+    my_list = [1, 2, 3]
+    print(my_list[0])  # Valid index
+
+5.2 IndexError - String Index Out of Range
+Problem: Accessing index beyond string length
+Example:
+    text = "Hello"
+    print(text[10])  # No character at index 10
+Fix: Use valid index
+    text = "Hello"
+    print(text[0])  # Valid index
+
+
+6. KEY ERRORS
+================================================================================
+
+6.1 KeyError - Dictionary Key Not Found
+Problem: Accessing non-existent key in dictionary
+Example:
+    person = {"name": "John", "age": 30}
+    print(person["city"])  # 'city' key doesn't exist
+Fix: Check if key exists or use get()
+    person = {"name": "John", "age": 30}
+    print(person.get("city", "Not found"))
+
+6.2 KeyError - Typo in Dictionary Key
+Problem: Misspelling dictionary key name
+Example:
+    data = {"username": "john"}
+    print(data["usrname"])  # Typo in key
+Fix: Use correct key
+    data = {"username": "john"}
+    print(data["username"])
+
+
+7. ATTRIBUTE ERRORS
+================================================================================
+
+7.1 AttributeError - Non-existent Attribute
+Problem: Accessing attribute that doesn't exist on object
+Example:
+    text = "Hello"
+    print(text.upper_case())  # No such method
+Fix: Use correct method name
+    text = "Hello"
+    print(text.upper())
+
+7.2 AttributeError - Using Method Without Parentheses
+Problem: Referencing method without calling it
+Example:
+    text = "Hello"
+    result = text.upper  # Missing ()
+Fix: Add parentheses to call method
+    text = "Hello"
+    result = text.upper()
+
+
+8. FILE ERRORS
+================================================================================
+
+8.1 FileNotFoundError - File Doesn't Exist
+Problem: Trying to open a file that doesn't exist
+Example:
+    file = open("nonexistent.txt", "r")
+Fix: Use correct file path or check existence
+    import os
+    if os.path.exists("myfile.txt"):
+        file = open("myfile.txt", "r")
+
+8.2 FileNotFoundError - Wrong File Path
+Problem: Incorrect path to file
+Example:
+    file = open("data/file.txt")  # Path doesn't exist
+Fix: Use correct path
+    file = open("C:\\Users\\Documents\\file.txt")
+
+8.3 IOError - Permission Denied
+Problem: No permission to read/write file
+Example:
+    file = open("protected_file.txt", "w")  # No write permission
+Fix: Check file permissions or run with appropriate rights
+
+8.4 OSError - File Operation Error
+Problem: General file system operation error
+Example:
+    import os
+    os.remove("important_file.txt")  # File might be in use
+Fix: Handle the exception
+    import os
+    try:
+        os.remove("file.txt")
+    except OSError as e:
+        print(f"Error: {e}")
+
+
+9. ZERO DIVISION ERROR
+================================================================================
+
+9.1 ZeroDivisionError - Division by Zero
+Problem: Attempting to divide by zero
+Example:
+    result = 10 / 0
+    print(result)
+Fix: Check for zero before division
+    divisor = 0
+    if divisor != 0:
+        result = 10 / divisor
+    else:
+        print("Cannot divide by zero")
+
+
+10. IMPORT ERRORS
+================================================================================
+
+10.1 ImportError - Module Not Found
+Problem: Trying to import module that doesn't exist
+Example:
+    import numpy_typo  # Wrong module name
+Fix: Use correct module name
+    import numpy
+
+10.2 ModuleNotFoundError - Package Not Installed
+Problem: Module not installed in current environment
+Example:
+    import pandas  # pandas not installed
+Fix: Install the package
+    # Run in terminal: pip install pandas
+
+10.3 ImportError - From Import Error
+Problem: Trying to import specific item that doesn't exist
+Example:
+    from math import square_root  # Function doesn't exist
+Fix: Import correct function
+    from math import sqrt
+
+
+11. INDENTATION ERROR
+================================================================================
+
+11.1 IndentationError - Unexpected Indent
+Problem: Indentation where not expected
+Example:
+    x = 5
+        print(x)  # Unexpected indentation
+Fix: Remove extra indentation
+    x = 5
+    print(x)
+
+11.2 IndentationError - Expected Indented Block
+Problem: Missing indented block after colon
+Example:
+    if x > 5:
+    print("x is greater")  # Should be indented
+Fix: Add proper indentation
+    if x > 5:
+        print("x is greater")
+
+
+12. RUNTIME ERRORS
+================================================================================
+
+12.1 RecursionError - Maximum Recursion Depth
+Problem: Function recursion too deep
+Example:
+    def infinite_recursion():
+        infinite_recursion()  # Infinite recursion
+    infinite_recursion()
+Fix: Add base case
+    def recursion_with_base(n):
+        if n == 0:
+            return 0
+        return n + recursion_with_base(n - 1)
+
+12.2 MemoryError - Out of Memory
+Problem: Program runs out of memory
+Example:
+    huge_list = [0] * 10**9  # Too much memory
+Fix: Process data in chunks or use generators
+
+12.3 OverflowError - Numeric Overflow
+Problem: Numeric calculation result too large
+Example:
+    result = 10 ** 10000  # May cause overflow
+Fix: Use appropriate data types or libraries
+
+
+13. LOGICAL ERRORS
+================================================================================
+
+13.1 Off-by-One Error
+Problem: Loop iterates one time too many or too few
+Example:
+    for i in range(5):
+        print(i)  # Prints 0, 1, 2, 3, 4 (not 5)
+
+13.2 Infinite Loop
+Problem: Loop never terminates
+Example:
+    while True:
+        x = 5  # Never exits
+Fix: Add break condition
+    while x < 10:
+        x += 1
+
+13.3 Wrong Comparison Operator
+Problem: Using wrong operator in condition
+Example:
+    if x = 5:  # Assignment instead of comparison
+        print(x)
+Fix: Use correct operator
+    if x == 5:
+        print(x)
+
+
+14. ASSERTION ERROR
+================================================================================
+
+14.1 AssertionError - Assertion Failed
+Problem: Assert statement condition is False
+Example:
+    x = 5
+    assert x > 10, "x should be greater than 10"
+Fix: Ensure condition is true or remove assertion
+    x = 15
+    assert x > 10, "x should be greater than 10"
+
+
+15. INDENTATION AND LOGIC ERRORS
+================================================================================
+
+15.1 Tab vs Spaces
+Problem: Mixing tabs and spaces in indentation
+Example:
+    if x > 5:
+    	print("tabs")  # Mixing spaces and tabs
+    print("spaces")
+Fix: Use consistent indentation (preferably spaces)
+    if x > 5:
+        print("tabs")
+    print("spaces")
+
+15.2 Incorrect Logic
+Problem: Code logic doesn't match intended behavior
+Example:
+    if x > 5 and x < 3:  # Impossible condition
+        print("x is between 3 and 5")
+Fix: Use correct logic
+    if x > 3 and x < 5:
+        print("x is between 3 and 5")
+
+
+================================================================================
+                            BEST PRACTICES
+================================================================================
+
+1. Use meaningful variable names
+2. Add comments to explain complex code
+3. Test code with different inputs
+4. Use type hints for clarity
+5. Handle exceptions appropriately with try-except blocks
+6. Use consistent indentation (4 spaces recommended)
+7. Check data types before operations
+8. Validate user input
+9. Use meaningful error messages
+10. Write modular code with functions
+11. Use debugging tools (print, pdb, logging)
+12. Read error messages carefully - they often indicate the problem
+13. Use IDE features for syntax checking
+14. Test edge cases
+
+================================================================================
+                        DEBUGGING TIPS
+================================================================================
+
+1. Read the error message carefully - it tells you what went wrong
+2. Look at the line number indicated in the error
+3. Print intermediate values to check data types and contents
+4. Use a debugger (pdb) for step-by-step execution
+5. Check variable names for typos
+6. Verify that variables are defined before use
+7. Check data types are compatible for operations
+8. Test functions with simple inputs first
+9. Break complex code into smaller functions
+10. Use logging instead of print statements in production code
+
+================================================================================
